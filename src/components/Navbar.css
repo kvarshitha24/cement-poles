@@ -1,0 +1,238 @@
+/* =======================
+   NAVBAR FIXED CONTAINER
+======================= */
+.nav-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #eee;
+  z-index: 50;
+  padding: 0.5rem 0;
+}
+.nav-cta,
+.nav-cta:hover,
+.nav-cta.active {
+  color: #fff !important; /* keep text white */
+}
+
+/* =======================
+   NAVBAR INNER
+======================= */
+.nav-inner {
+  display: flex;
+  justify-content: space-between; /* spacing left & right */
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* =======================
+   LEFT LOGO
+======================= */
+.nav-left {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.nav-logo-icon {
+  width: 140px;
+  height: 60px;
+  margin-right: 0.5rem;
+  object-fit: contain;
+}
+
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-main {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #111;
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* =======================
+   RIGHT MENU
+======================= */
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  position: relative; /* for sliding underline */
+}
+
+/* =======================
+   NAV LINKS
+======================= */
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  position: relative;
+  padding-bottom: 4px; /* space for underline */
+}
+
+/* Hover color */
+.nav-link:hover {
+  color: #2563eb;
+}
+
+/* Sliding underline */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #2563eb;
+  transition: width 0.3s ease;
+}
+
+/* Hover underline */
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Active link */
+.nav-link.active {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Active underline always visible */
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* =======================
+   CTA BUTTON
+======================= */
+.nav-cta {
+  background: #2563eb;
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.nav-cta:hover {
+  background: #1e4ed8;
+}
+
+.nav-cta.active {
+  background: #1e4ed8;
+}
+
+/* =======================
+   HAMBURGER MENU
+======================= */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 1rem;
+}
+
+/* =======================
+   RESPONSIVE STYLES
+======================= */
+@media (max-width: 1024px) {
+  .nav-logo-icon {
+    width: 120px;
+    height: 50px;
+  }
+
+  .brand-main {
+    font-size: 0.9rem;
+  }
+
+  .brand-sub {
+    font-size: 0.65rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    width: 200px;
+    border-left: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 0.5rem 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 50;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-inner {
+    padding: 0 0.5rem;
+  }
+
+  .nav-links {
+    width: 160px;
+  }
+
+  .nav-cta {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+  }
+
+  .nav-logo-icon {
+    width: 100px;
+    height: 45px;
+  }
+
+  .brand-main {
+    font-size: 0.85rem;
+  }
+
+  .brand-sub {
+    font-size: 0.6rem;
+  }
+}
